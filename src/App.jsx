@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -19,7 +20,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-black selection:bg-[#B9FF66] selection:text-black">
+    <div className="min-h-screen w-full overflow-x-hidden bg-white text-[#191A23] selection:bg-[#B9FF66] selection:text-black">
+
       {toastMsg && (
         <div className="fixed bottom-6 right-6 z-50 bg-[#191A23] text-[#B9FF66] border border-[#B9FF66] px-5 py-3 rounded-[14px] shadow-[0_5px_0_#B9FF66] text-sm font-medium">
           {toastMsg}
@@ -28,7 +30,8 @@ export default function App() {
 
       <Navbar />
 
-      <main className="max-w-[1240px] mx-auto px-5 md:px-10">
+      <main className="w-full max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-10">
+
         <Hero />
         <Services />
         <CtaBanner />
@@ -37,9 +40,11 @@ export default function App() {
         <TeamSection onSeeAll={showToast} />
         <Testimonials />
         <Contact onSubmitted={showToast} />
+
       </main>
 
       <Footer onSubscribed={showToast} />
+
     </div>
   );
 }

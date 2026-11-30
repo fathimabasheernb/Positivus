@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { CLIENT_LOGOS } from '../data/data';
 
@@ -7,11 +8,10 @@ export default function Hero() {
       {/* HERO SECTION */}
       <section
         id="home"
-        className="max-w-[1240px] mx-auto px-5 md:px-10 py-10 md:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+        className="w-full py-12 md:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center"
       >
-
         {/* LEFT CONTENT */}
-        <div className="lg:col-span-6 space-y-6 md:space-y-8">
+        <div className="w-full space-y-6 md:space-y-8">
 
           <h1 className="text-[40px] sm:text-[48px] md:text-[56px] lg:text-[60px] font-medium leading-[1.12] tracking-tight max-w-[570px]">
             Navigating the digital landscape for success
@@ -31,25 +31,20 @@ export default function Hero() {
               Book a consultation
             </a>
           </div>
-
         </div>
 
         {/* RIGHT ILLUSTRATION */}
-        <div className="lg:col-span-6 flex justify-center lg:justify-end">
-
+        <div className="w-full flex justify-center lg:justify-end">
           <img
             src="/assets/Illustration.png"
             alt="Digital marketing megaphone illustration"
             className="w-full max-w-[550px] h-auto object-contain"
           />
-
         </div>
-
       </section>
 
       {/* CLIENT LOGOS SECTION */}
-      <section className="max-w-[1240px] mx-auto px-5 md:px-10 py-8 md:py-12">
-
+      <section className="w-full py-8 md:py-12">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-10 items-center justify-items-center">
 
           {CLIENT_LOGOS.map((logo) => (
@@ -66,7 +61,6 @@ export default function Hero() {
           ))}
 
         </div>
-
       </section>
     </>
   );

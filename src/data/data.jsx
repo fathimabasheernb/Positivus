@@ -7,6 +7,7 @@ export const CLIENT_LOGOS = [
   { name: 'Zoom', src: '/assets/logos/zoom.svg' },
 ];
 
+
 export const SERVICES = [
   {
     titleTop: 'Search engine',
@@ -16,7 +17,7 @@ export const SERVICES = [
     textColor: 'text-black',
     arrowBg: 'bg-[#191A23]',
     arrowColor: '#B9FF66',
-    image: 'src/assets/tokyo-magnifier-web-search-with-elements 2.png',
+    image: '/assets/tokyo-magnifier-web-search-with-elements 2.png',
   },
   {
     titleTop: 'Pay-per-click',
@@ -26,7 +27,7 @@ export const SERVICES = [
     textColor: 'text-black',
     arrowBg: 'bg-[#191A23]',
     arrowColor: '#B9FF66',
-    image: 'src/assets/Illustration(1).png',
+    image: '/assets/Illustration(1).png',
   },
   {
     titleTop: 'Social Media',
@@ -36,7 +37,7 @@ export const SERVICES = [
     textColor: 'text-white',
     arrowBg: 'bg-white',
     arrowColor: '#191A23',
-    image: 'src/assets/Illustration(2).png',
+    image: '/assets/Illustration(2).png',
   },
   {
     titleTop: 'Email',
@@ -46,7 +47,7 @@ export const SERVICES = [
     textColor: 'text-black',
     arrowBg: 'bg-[#191A23]',
     arrowColor: '#B9FF66',
-    image: 'src/assets/Illustration(3).png',
+    image: '/assets/Illustration(3).png',
   },
   {
     titleTop: 'Content',
@@ -56,7 +57,7 @@ export const SERVICES = [
     textColor: 'text-black',
     arrowBg: 'bg-[#191A23]',
     arrowColor: '#B9FF66',
-    image: 'src/assets/Illustration(4).png',
+    image: '/assets/Illustration(4).png',
   },
   {
     titleTop: 'Analytics and',
@@ -114,37 +115,37 @@ export const TEAM_MEMBERS = [
     name: 'John Smith',
     role: 'CEO and Founder',
     bio: '10+ years of experience in digital marketing. Expertise in SEO, PPC, and content strategy',
-    avatar: 'src/assets/Picture.png',
+    avatar: '/assets/Picture.png',
   },
   {
     name: 'Jane Doe',
     role: 'Director of Operations',
     bio: '7+ years of experience in project management and team leadership. Strong organizational and communication skills',
-    avatar: 'src/assets/Picture(1).png',
+    avatar: '/assets/Picture(1).png',
   },
   {
     name: 'Michael Brown',
     role: 'Senior SEO Specialist',
     bio: '5+ years of experience in SEO and content creation. Proficient in keyword research and on-page optimization',
-    avatar: 'src/assets/Picture(2).png',
+    avatar: '/assets/Picture(2).png',
   },
   {
     name: 'Emily Johnson',
     role: 'PPC Manager',
     bio: '3+ years of experience in paid search advertising. Skilled in campaign management and performance analysis',
-    avatar: 'src/assets/Picture(3).png',
+    avatar: '/assets/Picture(3).png',
   },
   {
     name: 'Brian Williams',
     role: 'Social Media Specialist',
     bio: '4+ years of experience in social media marketing. Proficient in creating and scheduling content, analyzing metrics, and building engagement',
-    avatar: 'src/assets/Picture(4).png',
+    avatar: '/assets/Picture(4).png',
   },
   {
     name: 'Sarah Kim',
     role: 'Content Creator',
     bio: '2+ years of experience in writing and editing. Skilled in creating compelling, SEO-friendly content for various industries',
-    avatar: 'src/assets/Mask group(1).png',
+    avatar: '/assets/Mask group(1).png',
   },
 ];
 
