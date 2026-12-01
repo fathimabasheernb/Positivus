@@ -1,38 +1,67 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
+import { Menu, X } from "lucide-react";
+import logo from "../assets/Logo.png";
 
-const NAV_LINKS = [
-  { label: 'About us', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Use Cases', href: '#use-cases' },
-  { label: 'Pricing', href: '#process' },
-  { label: 'Blog', href: '#testimonials' },
-];
+function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const links = [
+    { label: "About us", href: "#about" },
+    { label: "Services", href: "#services" },
+    { label: "Use Cases", href: "#case-studies" },
+    { label: "Pricing", href: "#team" },
+    { label: "Blog", href: "#testimonials" },
+  ];
 
   return (
-    <header className="max-w-[1240px] mx-auto px-5 md:px-10 pt-6 pb-4 relative z-50">
+    <nav className="relative z-50 w-full flex items-center justify-between py-4">
+      <a href="#about" className="shrink-0">
+        <img
+          src={logo}
+          alt="Positivus"
+          className="w-[150px] sm:w-[180px] h-auto object-contain"
+        />
+      </a>
 
-      <div className="flex items-center justify-between">
+      {/* Desktop navigation */}
+      <div className="hidden lg:flex items-center gap-7 xl:gap-9">
+        {links.map((link) => (
+          <a
+            key={link.label}
+            href={link.href}
+            className="text-[14px] text-[#191A23] hover:text-gray-500 transition"
+          >
+            {link.label}
+          </a>
+        ))}
 
-        {/* Logo */}
-        <a href="#home" className="flex items-center">
-          <img
-            src="/assets/Logo.png"
-            alt="Positivus"
-            className="h-8 md:h-10 w-auto object-contain"
-          />
+        <a
+          href="#contact"
+          className="border border-[#191A23] rounded-xl px-6 py-4 text-[14px] hover:bg-[#B9FF66] transition-all duration-300"
+        >
+          Request a quote
         </a>
+      </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7 xl:gap-9 text-[16px] xl:text-[18px]">
+      {/* Mobile menu button */}
+      <button
+        onClick={() => setMenuOpen(!menuOpen)}
+        className="lg:hidden p-2"
+        aria-label="Toggle navigation menu"
+        aria-expanded={menuOpen}
+      >
+        {menuOpen ? <X size={28} /> : <Menu size={28} />}
+      </button>
 
-          {NAV_LINKS.map((link) => (
+      {/* Mobile navigation */}
+      {menuOpen && (
+        <div className="absolute top-full left-0 w-full bg-white shadow-lg rounded-xl p-6 flex flex-col gap-5 lg:hidden">
+          {links.map((link) => (
             <a
-              key={link.href}
+              key={link.label}
               href={link.href}
-              className="hover:text-gray-500 transition-colors duration-200"
+              onClick={() => setMenuOpen(false)}
+              className="text-[15px] text-[#191A23] hover:text-gray-500"
             >
               {link.label}
             </a>
@@ -40,75 +69,15 @@ export default function Navbar() {
 
           <a
             href="#contact"
-            className="border border-[#191A23] rounded-[14px] px-6 xl:px-7 py-3.5 hover:bg-[#191A23] hover:text-white transition-all duration-300"
+            onClick={() => setMenuOpen(false)}
+            className="text-center border border-[#191A23] rounded-xl px-5 py-3 hover:bg-[#B9FF66] transition"
           >
             Request a quote
           </a>
-
-        </nav>
-
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-lg hover:bg-[#F3F3F3] transition"
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileMenuOpen}
-        >
-          <svg
-            className="w-7 h-7"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-          >
-            {mobileMenuOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            )}
-          </svg>
-        </button>
-
-      </div>
-
-      {/* Mobile Navigation */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden absolute left-5 right-5 top-full pt-3">
-
-          <div className="bg-[#F3F3F3] border border-[#191A23] rounded-[20px] p-6 flex flex-col gap-5 text-[17px] shadow-[0_5px_0_#191A23]">
-
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="hover:text-gray-500 transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="border border-[#191A23] bg-white text-center rounded-[14px] py-3 hover:bg-[#191A23] hover:text-white transition"
-            >
-              Request a quote
-            </a>
-
-          </div>
         </div>
       )}
-
-    </header>
+    </nav>
   );
 }
+
+export default Navbar;

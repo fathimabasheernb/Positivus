@@ -1,67 +1,93 @@
+import React from "react";
+import heroIllustration from "../assets/Illustration.png";
 
-import React from 'react';
-import { CLIENT_LOGOS } from '../data/data';
-
-export default function Hero() {
+function Hero() {
   return (
-    <>
-      {/* HERO SECTION */}
-      <section
-        id="home"
-        className="w-full py-12 md:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center"
-      >
-        {/* LEFT CONTENT */}
-        <div className="w-full space-y-6 md:space-y-8">
+    <section
+      id="about"
+      className="
+        w-full
+        grid
+        grid-cols-1
+        md:grid-cols-2
+        items-center
+        gap-8
+        lg:gap-12
+        mt-12
+        lg:mt-16
+      "
+    >
+      {/* LEFT CONTENT */}
+      <div className="w-full flex flex-col items-start">
+        <h1
+          className="
+            text-[38px]
+            sm:text-[46px]
+            lg:text-[52px]
+            xl:text-[60px]
+            leading-[1.15]
+            font-medium
+            tracking-[-2px]
+            text-[#191A23]
+          "
+        >
+          Navigating the
+          <br />
+          digital landscape
+          <br />
+          for success
+        </h1>
 
-          <h1 className="text-[40px] sm:text-[48px] md:text-[56px] lg:text-[60px] font-medium leading-[1.12] tracking-tight max-w-[570px]">
-            Navigating the digital landscape for success
-          </h1>
+        <p
+          className="
+            text-[15px]
+            lg:text-[16px]
+            leading-[1.6]
+            text-[#191A23]
+            mt-6
+            max-w-[430px]
+          "
+        >
+          Our digital marketing agency helps businesses grow and succeed online
+          through a range of services including SEO, PPC, social media
+          marketing, and content creation.
+        </p>
 
-          <p className="text-[16px] md:text-[18px] leading-[1.7] text-[#191A23] max-w-[480px]">
-            Our digital marketing agency helps businesses grow and succeed
-            online through a range of services including SEO, PPC, social
-            media marketing, and content creation.
-          </p>
+        <a
+          href="#contact"
+          className="
+            mt-8
+            bg-[#191A23]
+            text-white
+            px-7
+            py-4
+            rounded-xl
+            text-[14px]
+            hover:bg-[#B9FF66]
+            hover:text-black
+            transition-all
+            duration-300
+          "
+        >
+          Book a consultation
+        </a>
+      </div>
 
-          <div>
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center bg-[#191A23] text-white text-[16px] md:text-[18px] px-7 md:px-8 py-4 md:py-5 rounded-[14px] border border-[#191A23] hover:bg-[#B9FF66] hover:text-black transition-all duration-300"
-            >
-              Book a consultation
-            </a>
-          </div>
-        </div>
-
-        {/* RIGHT ILLUSTRATION */}
-        <div className="w-full flex justify-center lg:justify-end">
-          <img
-            src="/assets/Illustration.png"
-            alt="Digital marketing megaphone illustration"
-            className="w-full max-w-[550px] h-auto object-contain"
-          />
-        </div>
-      </section>
-
-      {/* CLIENT LOGOS SECTION */}
-      <section className="w-full py-8 md:py-12">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-10 items-center justify-items-center">
-
-          {CLIENT_LOGOS.map((logo) => (
-            <div
-              key={logo.name}
-              className="flex items-center justify-center w-full"
-            >
-              <img
-                src={logo.src}
-                alt={logo.name}
-                className="h-7 sm:h-8 md:h-10 w-auto max-w-[125px] object-contain grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
-              />
-            </div>
-          ))}
-
-        </div>
-      </section>
-    </>
+      {/* RIGHT ILLUSTRATION */}
+      <div className="w-full min-w-0 flex justify-center md:justify-end items-center">
+        <img
+          src={heroIllustration}
+          alt="Digital marketing illustration"
+          className="
+            w-full
+            max-w-[600px]
+            h-auto
+            object-contain
+          "
+        />
+      </div>
+    </section>
   );
 }
+
+export default Hero;

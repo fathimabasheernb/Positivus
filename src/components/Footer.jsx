@@ -1,240 +1,270 @@
-import React, { useState } from 'react';
+import React from "react";
 
-export default function Footer({ onSubscribed }) {
-  const [newsletterEmail, setNewsletterEmail] = useState('');
-
-  const handleNewsletterSubmit = (e) => {
+function Footer() {
+  const handleSubscribe = (e) => {
     e.preventDefault();
-
-    if (!newsletterEmail) return;
-
-    onSubscribed?.('Subscribed to Positivus news!');
-    setNewsletterEmail('');
+    alert("Thank you for subscribing!");
   };
 
   return (
-    <footer
-      id="footer"
-      className="max-w-[1240px] mx-auto px-5 md:px-10 pt-8"
-    >
+    <footer className="w-full mt-16 mb-0">
+
       <div className="
+        w-full
         bg-[#191A23]
         text-white
-        rounded-t-[25px] md:rounded-t-[35px]
-        px-6 sm:px-9 md:px-12
-        py-10 md:py-12
+        rounded-t-[30px]
+        md:rounded-[35px]
+        lg:rounded-[40px]
+        px-6
+        sm:px-8
+        md:px-8
+        lg:px-10
+        py-8
+        md:py-9
+        lg:py-10
       ">
 
-        {/* TOP FOOTER */}
+        {/* TOP SECTION */}
+
         <div className="
-          flex flex-col
-          lg:flex-row
-          items-center
+          flex
+          flex-col
+          md:flex-row
+          md:items-center
           justify-between
-          gap-7
-          pb-9 md:pb-11
+          gap-6
+          mb-9
         ">
 
           {/* LOGO */}
-          <a href="#" className="shrink-0">
-            <img
-              src="/assets/Logo.png"
-              alt="Positivus"
-              className="h-8 md:h-9 w-auto object-contain brightness-0 invert"
-            />
+
+          <a href="#about" className="flex items-center gap-2 shrink-0">
+
+            <svg
+              width="25"
+              height="25"
+              viewBox="0 0 23 23"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M2 1L11.5 5L21 1L18 11.5L21 22L11.5 18L2 22L5 11.5L2 1Z"
+                fill="white"
+              />
+            </svg>
+
+            <span className="text-[23px] font-semibold tracking-tight">
+              Positivus
+            </span>
+
           </a>
 
           {/* NAVIGATION */}
+
           <nav className="
-            flex flex-wrap
-            justify-center
-            gap-x-5 gap-y-3
-            md:gap-x-7
-            text-[14px] md:text-[15px]
-            underline underline-offset-4
+            flex
+            flex-wrap
+            items-center
+            gap-x-5
+            gap-y-3
+            lg:gap-6
+            text-[12px]
           ">
-            <a href="#about" className="hover:text-[#B9FF66] transition-colors">
+            <a href="#about" className="underline underline-offset-2 hover:text-[#B9FF66]">
               About us
             </a>
 
-            <a href="#services" className="hover:text-[#B9FF66] transition-colors">
+            <a href="#services" className="underline underline-offset-2 hover:text-[#B9FF66]">
               Services
             </a>
 
-            <a href="#use-cases" className="hover:text-[#B9FF66] transition-colors">
+            <a href="#case-studies" className="underline underline-offset-2 hover:text-[#B9FF66]">
               Use Cases
             </a>
 
-            <a href="#process" className="hover:text-[#B9FF66] transition-colors">
-              Pricing
+            <a href="#team" className="underline underline-offset-2 hover:text-[#B9FF66]">
+              Team
             </a>
 
-            <a href="#testimonials" className="hover:text-[#B9FF66] transition-colors">
-              Blog
+            <a href="#testimonials" className="underline underline-offset-2 hover:text-[#B9FF66]">
+              Testimonials
             </a>
           </nav>
 
-          {/* SOCIAL ICONS */}
+          {/* SOCIAL LINKS */}
+
           <div className="flex items-center gap-3">
 
-            {['in', 'f', 't'].map((icon) => (
+            {["in", "f", "𝕏"].map((social) => (
               <a
-                key={icon}
-                href="#footer"
-                aria-label={`Social media ${icon}`}
+                key={social}
+                href="#contact"
+                aria-label={`Social link ${social}`}
                 className="
-                  w-8 h-8
+                  w-[28px]
+                  h-[28px]
                   rounded-full
                   bg-white
                   text-[#191A23]
+                  flex
+                  items-center
+                  justify-center
+                  font-bold
+                  text-[13px]
                   hover:bg-[#B9FF66]
-                  flex items-center justify-center
-                  font-bold text-sm
-                  transition-colors duration-300
+                  transition
                 "
               >
-                {icon}
+                {social}
               </a>
             ))}
 
           </div>
+
         </div>
 
-        {/* CONTACT AND NEWSLETTER */}
+        {/* MAIN FOOTER CONTENT */}
+
         <div className="
-          flex flex-col
-          lg:flex-row
-          justify-between
-          items-center lg:items-start
-          gap-9
-          pb-9 md:pb-11
-          border-b border-white/25
+          grid
+          grid-cols-1
+          md:grid-cols-2
+          gap-8
+          md:gap-6
+          lg:gap-10
+          items-center
         ">
 
           {/* CONTACT DETAILS */}
-          <div className="
-            space-y-4
-            text-center lg:text-left
-          ">
 
-            <span className="
-              inline-block
-              bg-[#B9FF66]
-              text-black
-              font-medium
-              text-[18px]
-              px-2 py-1
-              rounded-[7px]
-            ">
-              Contact us:
-            </span>
+          <div className="flex flex-col items-start gap-4">
 
-            <p className="text-[14px] md:text-[15px]">
-              Email: info@positivus.com
-            </p>
+            <h3 className="text-[14px] font-medium">
+              <span className="
+                bg-[#B9FF66]
+                text-[#191A23]
+                px-2
+                py-1
+                rounded-[5px]
+              ">
+                Contact us:
+              </span>
+            </h3>
 
-            <p className="text-[14px] md:text-[15px]">
-              Phone: 555-567-8901
-            </p>
+            <div className="text-[12px] leading-[1.8] space-y-2">
+              <p>Email: info@positivus.com</p>
+              <p>Phone: 555-567-8901</p>
 
-            <p className="text-[14px] md:text-[15px] leading-relaxed">
-              Address: 1234 Main St
-              <br />
-              Moonstone City, Stardust State 12345
-            </p>
+              <p>
+                Address: 1234 Main St
+                <br />
+                Moonstone City, Stardust State 12345
+              </p>
+            </div>
 
           </div>
 
           {/* NEWSLETTER */}
-          <form
-            onSubmit={handleNewsletterSubmit}
-            className="
-              bg-[#292A32]
-              rounded-[14px]
-              p-5 sm:p-7
-              flex flex-col
-              sm:flex-row
-              items-center
-              gap-4
-              w-full
-              lg:w-[58%]
-            "
-          >
 
-            <input
-              type="email"
-              required
-              placeholder="Email"
-              aria-label="Newsletter email address"
-              value={newsletterEmail}
-              onChange={(e) => setNewsletterEmail(e.target.value)}
-              className="
-                w-full
-                bg-transparent
-                border border-white
-                rounded-[12px]
-                px-5 py-4
-                text-[15px]
-                text-white
-                placeholder:text-white/70
-                focus:outline-none
-                focus:border-[#B9FF66]
-                transition-colors
-              "
-            />
+          <div className="
+            w-full
+            min-w-0
+            bg-[#292A32]
+            rounded-[15px]
+            p-5
+            md:p-5
+            lg:p-7
+          ">
 
-            <button
-              type="submit"
+            <form
+              onSubmit={handleSubscribe}
               className="
-                w-full sm:w-auto
-                bg-[#B9FF66]
-                text-black
-                font-medium
-                text-[15px]
-                px-7 py-4
-                rounded-[12px]
-                hover:bg-white
-                transition-colors duration-300
-                whitespace-nowrap
+                flex
+                flex-col
+                lg:flex-row
+                items-stretch
+                gap-3
               "
             >
-              Subscribe to news
-            </button>
 
-          </form>
+              <input
+                type="email"
+                placeholder="Email"
+                required
+                className="
+                  w-full
+                  min-w-0
+                  h-[48px]
+                  px-4
+                  bg-transparent
+                  border border-white
+                  rounded-[10px]
+                  text-white
+                  text-[13px]
+                  outline-none
+                  placeholder:text-white
+                  focus:border-[#B9FF66]
+                "
+              />
+
+              <button
+                type="submit"
+                className="
+                  w-full
+                  lg:w-auto
+                  lg:min-w-[150px]
+                  h-[48px]
+                  px-4
+                  bg-[#B9FF66]
+                  text-[#191A23]
+                  rounded-[10px]
+                  text-[13px]
+                  font-medium
+                  whitespace-nowrap
+                  hover:bg-white
+                  transition-all duration-300
+                "
+              >
+                Subscribe to news
+              </button>
+
+            </form>
+
+          </div>
 
         </div>
 
-        {/* COPYRIGHT */}
-        <div className="
-          pt-7
-          flex flex-col
-          sm:flex-row
-          items-center
-          justify-center sm:justify-start
-          gap-4 sm:gap-8
-          text-[13px] md:text-[14px]
-          text-white/90
-        ">
+        {/* DIVIDER */}
 
-          <p>
-            © 2023 Positivus. All Rights Reserved.
-          </p>
+        <div className="w-full border-t border-white/40 mt-8 mb-6" />
+
+        {/* COPYRIGHT */}
+
+        <div className="
+          flex
+          flex-col
+          sm:flex-row
+          items-start
+          sm:items-center
+          gap-4
+          sm:gap-8
+          text-[11px]
+        ">
+          <p>© 2023 Positivus. All Rights Reserved.</p>
 
           <a
             href="#privacy"
-            className="
-              underline underline-offset-4
-              hover:text-[#B9FF66]
-              transition-colors
-            "
+            className="underline underline-offset-2 hover:text-[#B9FF66]"
           >
             Privacy Policy
           </a>
-
         </div>
 
       </div>
+
     </footer>
   );
 }
+
+export default Footer;

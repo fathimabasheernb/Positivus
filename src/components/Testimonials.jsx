@@ -1,202 +1,214 @@
-import React, { useState } from 'react';
-import { TESTIMONIALS } from '../data/data';
-import SectionHeader from './SectionHeader';
+import React, { useState } from "react";
+import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 
-export default function Testimonials() {
-  const [activeSlide, setActiveSlide] = useState(0);
+const testimonials = [
+  {
+    id: 1,
+    review:
+      "We have been working with Positivus for the past year and have seen a significant increase in website traffic and leads as a result of their efforts. The team is professional, responsive, and truly cares about the success of our business. We highly recommend Positivus to any company looking to grow their online presence.",
+    name: "John Smith",
+    position: "Marketing Director at XYZ Corp",
+  },
+  {
+    id: 2,
+    review:
+      "Positivus has completely transformed our digital marketing strategy. Their creative approach and dedication have helped us reach new audiences and achieve excellent results.",
+    name: "Sarah Johnson",
+    position: "Marketing Manager at ABC Ltd",
+  },
+  {
+    id: 3,
+    review:
+      "The team at Positivus understands our business goals and consistently delivers outstanding results. Their expertise and communication make them a valuable partner.",
+    name: "Michael Brown",
+    position: "CEO at Tech Solutions",
+  },
+  {
+    id: 4,
+    review:
+      "Working with Positivus has been an excellent experience. Their SEO and social media strategies have helped our business grow significantly.",
+    name: "Emily Davis",
+    position: "Founder at Creative Studio",
+  },
+  {
+    id: 5,
+    review:
+      "We appreciate the professionalism and creativity of the Positivus team. They always go above and beyond to deliver quality marketing solutions.",
+    name: "David Wilson",
+    position: "Director at Digital Works",
+  },
+];
 
-  if (!TESTIMONIALS?.length) return null;
-
-  const prevSlide = () => {
-    setActiveSlide((prev) =>
-      prev === 0 ? TESTIMONIALS.length - 1 : prev - 1
-    );
-  };
+function Testimonials() {
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const nextSlide = () => {
-    setActiveSlide((prev) =>
-      prev === TESTIMONIALS.length - 1 ? 0 : prev + 1
+    setActiveIndex((prev) => (prev + 1) % testimonials.length);
+  };
+
+  const prevSlide = () => {
+    setActiveIndex(
+      (prev) => (prev - 1 + testimonials.length) % testimonials.length
     );
   };
 
-  const testimonial = TESTIMONIALS[activeSlide];
+  const active = testimonials[activeIndex];
 
   return (
-    <section id="testimonials" className="py-12 md:py-16">
+    <section
+      id="testimonials"
+      className="w-full mt-20 md:mt-24 lg:mt-28"
+    >
+      {/* HEADING */}
 
-      <SectionHeader
-        title="Testimonials"
-        subtitle="Hear from Our Satisfied Clients: Read Our Testimonials to Learn More about Our Digital Marketing Services"
-      />
+      <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mb-8 md:mb-10">
+        <h2 className="text-[28px] lg:text-[30px] font-semibold shrink-0">
+          <span className="bg-[#B9FF66] px-2 py-1 rounded-[5px]">
+            Testimonials
+          </span>
+        </h2>
 
-      {/* TESTIMONIAL SLIDER */}
+        <p className="text-[14px] leading-[1.5] max-w-[390px]">
+          Hear From Our Satisfied Clients: Read Our Testimonials
+          to Learn More about Our Digital Marketing Services
+        </p>
+      </div>
+
+      {/* TESTIMONIAL CONTAINER */}
+
       <div className="
+        w-full
+        min-h-[340px]
+        md:min-h-[360px]
         bg-[#191A23]
-        text-white
-        rounded-[25px] md:rounded-[35px]
-        px-5 sm:px-8 md:px-12
-        py-10 md:py-14
+        rounded-[30px]
+        lg:rounded-[40px]
+        px-5
+        sm:px-8
+        md:px-10
+        lg:px-14
+        py-9
+        md:py-12
+        flex
+        flex-col
+        justify-between
         overflow-hidden
       ">
 
-        {/* QUOTE CARD */}
-        <div className="max-w-[750px] mx-auto">
+        {/* SLIDE */}
 
-          <div className="
-            relative
-            border border-[#B9FF66]
-            rounded-[25px] md:rounded-[30px]
-            p-6 sm:p-9 md:p-11
-          ">
+        <div className="w-full max-w-[680px] mx-auto">
 
-            <p className="
-              text-[15px] sm:text-[17px] md:text-[18px]
-              leading-[1.8]
-              text-white
-            ">
-              “{testimonial.quote}”
-            </p>
-
-            {/* SPEECH BUBBLE POINTER */}
+          <div
+            key={active.id}
+            className="animate-[fadeIn_0.4s_ease-in-out]"
+          >
             <div className="
-              absolute
-              -bottom-[13px]
-              left-10 sm:left-14
-              w-6 h-6
-              bg-[#191A23]
-              border-r border-b
+              relative
+              w-full
+              min-h-[160px]
+              md:min-h-[175px]
+              border
               border-[#B9FF66]
-              rotate-45
-            " />
-
-          </div>
-
-          {/* AUTHOR DETAILS */}
-          <div className="mt-8 pl-10 sm:pl-14">
-
-            <h3 className="
-              text-[#B9FF66]
-              text-[17px] sm:text-[19px]
-              font-medium
+              rounded-[25px]
+              px-5
+              sm:px-7
+              md:px-9
+              py-6
+              flex
+              items-center
             ">
-              {testimonial.author}
-            </h3>
+              <p className="
+                text-[13px]
+                md:text-[14px]
+                text-[#F3F3F3]
+                leading-[1.7]
+              ">
+                "{active.review}"
+              </p>
 
-            <p className="
-              text-white/80
-              text-[14px] sm:text-[16px]
-              mt-1
-            ">
-              {testimonial.role}
-            </p>
+              {/* SPEECH BUBBLE TAIL */}
 
+              <div className="
+                absolute
+                -bottom-[12px]
+                left-10
+                w-[22px]
+                h-[22px]
+                bg-[#191A23]
+                border-r
+                border-b
+                border-[#B9FF66]
+                rotate-45
+              " />
+            </div>
+
+            {/* CLIENT DETAILS */}
+
+            <div className="mt-7 ml-8">
+              <h3 className="
+                text-[#B9FF66]
+                text-[15px]
+                font-medium
+              ">
+                {active.name}
+              </h3>
+
+              <p className="
+                text-white
+                text-[12px]
+                mt-1
+              ">
+                {active.position}
+              </p>
+            </div>
           </div>
 
         </div>
 
-        {/* SLIDER CONTROLS */}
-        <div className="
-          max-w-[600px]
-          mx-auto
-          mt-12 md:mt-14
-          flex items-center justify-between
-          gap-3
-        ">
+        {/* CONTROLS */}
 
-          {/* PREVIOUS */}
+        <div className="flex items-center justify-center gap-7 sm:gap-12 mt-8">
+
           <button
-            type="button"
             onClick={prevSlide}
             aria-label="Previous testimonial"
-            className="
-              text-white
-              hover:text-[#B9FF66]
-              transition-colors
-              p-2
-            "
+            className="text-white hover:text-[#B9FF66] transition"
           >
-            <svg
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M19 12H5M5 12L12 19M5 12L12 5"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <ArrowLeft size={23} />
           </button>
 
-          {/* SLIDE INDICATORS */}
-          <div className="flex items-center justify-center gap-3 sm:gap-4">
-
-            {TESTIMONIALS.map((_, idx) => (
+          <div className="flex items-center gap-3">
+            {testimonials.map((item, index) => (
               <button
-                key={idx}
-                type="button"
-                onClick={() => setActiveSlide(idx)}
-                aria-label={`Go to testimonial ${idx + 1}`}
-                aria-current={activeSlide === idx ? 'true' : undefined}
-                className="
-                  p-1
-                  transition-transform
-                  hover:scale-125
-                "
+                key={item.id}
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Go to testimonial ${index + 1}`}
               >
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    d="M12 0L15.2 8.8L24 12L15.2 15.2L12 24L8.8 15.2L0 12L8.8 8.8L12 0Z"
-                    fill={
-                      activeSlide === idx
-                        ? '#B9FF66'
-                        : '#FFFFFF'
-                    }
-                  />
-                </svg>
+                <Star
+                  size={13}
+                  className={
+                    activeIndex === index
+                      ? "fill-[#B9FF66] text-[#B9FF66]"
+                      : "fill-white text-white"
+                  }
+                />
               </button>
             ))}
-
           </div>
 
-          {/* NEXT */}
           <button
-            type="button"
             onClick={nextSlide}
             aria-label="Next testimonial"
-            className="
-              text-white
-              hover:text-[#B9FF66]
-              transition-colors
-              p-2
-            "
+            className="text-white hover:text-[#B9FF66] transition"
           >
-            <svg
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M5 12H19M19 12L12 5M19 12L12 19"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <ArrowRight size={23} />
           </button>
 
         </div>
-
       </div>
     </section>
   );
 }
+
+export default Testimonials;
